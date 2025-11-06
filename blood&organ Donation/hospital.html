@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Hope2Life — Hospitals</title>
+  <style>
+    /* Reset */
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: "Segoe UI", Roboto, Inter, sans-serif; background: #f6f8fb; color: #222; }
+
+    /* Navbar */
+/* --- Navbar (Centered Layout) --- */
+.navbar {
+  display: flex;
+  justify-content: center;   /* centers everything horizontally */
+  align-items: center;       /* vertically centers logo + menu */
+  gap: 40px;                 /* space between logo and links */
+  padding: 12px 30px;
+  background: #fff;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.navbar .brand {
+  font-size: 24px;
+  font-weight: 700;
+  color: #2fb36f;
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.navbar .brand img {
+  height: 35px;
+  width: auto;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 25px;
+}
+
+.nav-links a {
+  padding: 6px 12px;
+  font-weight: 600;
+  color: #333;
+  text-decoration: none;
+  border-radius: 4px;
+  transition: all 0.3s;
+}
+
+.nav-links a:hover {
+  background: #eafaf0;
+  color: #2fb36f;
+}
+
+.nav-links a.active {
+  background: #2fb36f;
+  color: #fff;
+}
+
+
+    /* Container */
+    .container { max-width: 1100px; margin: 28px auto; padding: 0 16px; }
+
+    /* Hero */
+    .hero { display: flex; gap: 32px; align-items: center; flex-wrap: wrap; }
+    .hero-left { flex: 1; min-width: 280px; }
+    .hero h1 { font-size: 32px; margin-bottom: 12px; color: #1c2a4a; }
+    .hero p.lead { font-size: 15px; color: #555; margin-bottom: 18px; line-height: 1.6; }
+    .hero-right { flex: 1; min-width: 300px; }
+    .hero-right img { width: 100%; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,.06); }
+
+    /* Controls */
+    .controls { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 10px; }
+    .search {
+      flex: 1; min-width: 240px; display: flex; align-items: center; gap: 8px;
+      background: #fff; padding: 10px 14px; border-radius: 10px;
+      border: 1px solid #dce2eb; box-shadow: 0 1px 2px rgba(0,0,0,.04);
+    }
+    .search input { border: 0; outline: 0; flex: 1; font-size: 14px; }
+    .filter-select {
+      background: #fff; border: 1px solid #dce2eb;
+      padding: 10px; border-radius: 10px; font-size: 14px;
+    }
+    .btn {
+      padding: 10px 16px; border-radius: 10px; border: 0;
+      cursor: pointer; font-size: 14px; font-weight: 500;
+    }
+    .btn-primary { background: #2fb36f; color: #fff; box-shadow: 0 2px 6px rgba(47,179,111,.2); }
+    .btn-primary:hover { background: #28a261; }
+
+    /* Cards */
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 18px; margin-top: 18px; }
+    .card {
+      background: #fff; border-radius: 14px; padding: 16px;
+      box-shadow: 0 2px 6px rgba(0,0,0,.05); border: 1px solid #eef2f6;
+      display: flex; gap: 12px; align-items: flex-start; transition: .25s;
+    }
+    .card:hover { transform: translateY(-3px); box-shadow: 0 6px 18px rgba(0,0,0,.08); }
+    .badge {
+      width: 54px; height: 54px; border-radius: 10px;
+      background: linear-gradient(135deg, #eaf2ff, #f5f8ff);
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 700; color: #2b5aa6; font-size: 14px;
+    }
+    .card-body { flex: 1; }
+    .card-body h3 { font-size: 16px; margin-bottom: 6px; color: #1c2a4a; }
+    .meta { font-size: 13px; color: #666; margin-bottom: 4px; }
+    .card-actions { display: flex; gap: 8px; margin-top: 8px; }
+    .btn-ghost {
+      background: transparent; border: 1px solid #d7dde6; color: #333;
+      border-radius: 10px; padding: 8px 14px;
+    }
+    .btn-ghost:hover { background: #f8f9fb; }
+
+    /* Map */
+    .map-card {
+      margin-top: 24px; background: #fff; padding: 16px;
+      border-radius: 14px; border: 1px solid #eef2f6;
+      box-shadow: 0 2px 6px rgba(0,0,0,.04);
+    }
+    .map-card h3 { margin-bottom: 10px; font-size: 15px; color: #1c2a4a; }
+    iframe { border: 0; border-radius: 10px; width: 100%; height: 260px; }
+
+    /* Footer */
+    footer { text-align: center; color: #888; font-size: 13px; margin: 40px 0 60px; }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <header class="navbar">
+    <a class="brand" href="index.html">Hope2Life</a>
+    <nav class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="about.html">About Us</a>
+      <a href="donate.html">Donate Blood</a>
+      <a href="pledge.html">Pledge Organ</a>
+      <a href="hospital.html" class="active">Hospitals</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="hero-left">
+        <h1>Find Hospitals Near You</h1>
+        <p class="lead">Search verified hospitals, see contact details, and book appointments. We list blood banks, emergency centers, and specialty units.</p>
+
+        <div class="controls">
+          <div class="search">
+            🔍 <input id="searchInput" type="search" placeholder="Search hospitals, city or specialty...">
+          </div>
+          <select id="typeFilter" class="filter-select">
+            <option value="all">All types</option>
+            <option value="general">General Hospital</option>
+            <option value="bloodbank">Blood Bank</option>
+            <option value="cardiac">Cardiology</option>
+            <option value="maternity">Maternity</option>
+          </select>
+          <button class="btn btn-primary" id="refreshBtn">Refresh</button>
+        </div>
+      </div>
+      <div class="hero-right">
+        <img src="images/hospital.jpg" alt="Hospital illustration">
+      </div>
+    </section>
+
+    <!-- Hospital Cards -->
+    <section>
+      <h2 style="font-size:18px; margin:22px 0 10px;">Hospitals & Blood Centers</h2>
+      <div id="grid" class="grid">
+        <!-- Sample Card -->
+        <article class="card" data-type="general" data-name="City General Hospital" data-location="Chittagong">
+          <div class="badge">CG</div>
+          <div class="card-body">
+            <h3>City General Hospital</h3>
+            <div class="meta">Chittagong — General Medicine, Emergency</div>
+            <div class="meta">Phone: +880 31 1234567</div>
+            <div class="card-actions">
+              <button class="btn btn-primary" onclick="callContact('+880311234567')">Call</button>
+              <button class="btn btn-ghost" onclick="openDetails('City General Hospital')">Details</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-type="bloodbank" data-name="Central Blood Bank" data-location="Dhaka">
+          <div class="badge">BB</div>
+          <div class="card-body">
+            <h3>Central Blood Bank</h3>
+            <div class="meta">Dhaka — Blood Bank (A+, B+, O-)</div>
+            <div class="meta">Phone: +880 2 9876543</div>
+            <div class="card-actions">
+              <button class="btn btn-primary" onclick="callContact('+88029876543')">Call</button>
+              <button class="btn btn-ghost" onclick="openDetails('Central Blood Bank')">Details</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-type="cardiac" data-name="Heartcare Clinic" data-location="Sylhet">
+          <div class="badge">HC</div>
+          <div class="card-body">
+            <h3>Heartcare Clinic</h3>
+            <div class="meta">Sylhet — Cardiology, ICU</div>
+            <div class="meta">Phone: +880 821 555222</div>
+            <div class="card-actions">
+              <button class="btn btn-primary" onclick="callContact('+880821555222')">Call</button>
+              <button class="btn btn-ghost" onclick="openDetails('Heartcare Clinic')">Details</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-type="maternity" data-name="Maa O Shishu Hospital" data-location="Chittagong">
+          <div class="badge">MS</div>
+          <div class="card-body">
+            <h3>Maa O Shishu Hospital</h3>
+            <div class="meta">Chittagong — Maternity & Pediatrics</div>
+            <div class="meta">Phone: +880 31 7654321</div>
+            <div class="card-actions">
+              <button class="btn btn-primary" onclick="callContact('+880317654321')">Call</button>
+              <button class="btn btn-ghost" onclick="openDetails('Maa O Shishu Hospital')">Details</button>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <!-- Map -->
+      <div class="map-card">
+        <h3>Our Location</h3>
+        <iframe src="https://www.google.com/maps/embed?..." loading="lazy"></iframe>
+      </div>
+    </section>
+
+    
+  </main>
+
+  <script>
+    const searchInput = document.getElementById('searchInput');
+    const typeFilter = document.getElementById('typeFilter');
+    const grid = document.getElementById('grid');
+
+    function filterCards() {
+      const q = (searchInput.value || '').toLowerCase();
+      const type = typeFilter.value;
+      grid.querySelectorAll('.card').forEach(card => {
+        const name = card.dataset.name.toLowerCase();
+        const loc = card.dataset.location.toLowerCase();
+        const ctype = card.dataset.type;
+        const matches = (name.includes(q) || loc.includes(q)) && (type === 'all' || ctype === type);
+        card.style.display = matches ? 'flex' : 'none';
+      });
+    }
+
+    searchInput.addEventListener('input', filterCards);
+    typeFilter.addEventListener('change', filterCards);
+
+    document.getElementById('refreshBtn').addEventListener('click', () => {
+      searchInput.value = '';
+      typeFilter.value = 'all';
+      filterCards();
+      alert('Refreshed list.');
+    });
+
+    function callContact(num) { window.location.href = 'tel:' + num; }
+    function openDetails(name) { alert("Details for " + name); }
+  </script>
+
+</body>
+</html>

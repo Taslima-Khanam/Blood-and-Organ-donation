@@ -1,0 +1,320 @@
+/* ---------------- GLOBAL RESET ---------------- */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', Arial, sans-serif;
+}
+
+/* ---------------- BASE ---------------- */
+body {
+  background: #f8fbfd;
+  color: #222;
+  line-height: 1.6;
+}
+
+/* ---------------- NAVBAR ---------------- */
+/* --- Navbar --- */
+.navbar {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 40px;
+  padding: 12px 40px;
+  background: #fff;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  font-family: 'Poppins', sans-serif;
+}
+
+/* Logo */
+.navbar .logo {
+  display: flex;
+  align-items: center;
+  font-size: 24px;
+  font-weight: 700;
+  color: #2fb36f;
+}
+
+.navbar .logo img {
+  width: 40px;
+  height: 40px;
+  margin-right: 10px;
+  border-radius: 50%;
+}
+
+/* Nav Links */
+.navbar nav ul {
+  display: flex;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.navbar nav ul li {
+  margin-left: 20px;
+}
+
+.navbar nav ul li a {
+  text-decoration: none;
+  font-weight: 600;
+  color: #333;
+  padding: 8px 14px;
+  border-radius: 6px;
+  transition: all 0.3s ease;
+}
+
+/* Hover + Active */
+.navbar nav ul li a:hover {
+  background: #eafaf0;
+  color: #2fb36f;
+}
+
+.navbar nav ul li a.active {
+  background: #2fb36f;
+  color: #fff;
+}
+
+/* ---------------- HERO SECTION ---------------- */
+.hero {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 50px;
+  padding: 80px 10%;
+  flex-wrap: wrap;
+  background: linear-gradient(135deg, #fff, #f4f9ff);
+}
+
+.hero-text {
+  flex: 1;
+  max-width: 500px;
+}
+
+.hero-text h1 {
+  font-size: 40px;
+  margin-bottom: 20px;
+  color: #2c3e50;
+}
+
+.hero-text p {
+  font-size: 18px;
+  margin-bottom: 25px;
+  color: #555;
+}
+
+.hero-buttons {
+  display: flex;
+  gap: 15px;
+}
+
+.btn {
+  display: inline-block;
+  padding: 12px 25px;
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.btn:hover {
+  transform: translateY(-3px);
+}
+
+.btn-red {
+  background: #e53935;
+  color: #fff;
+}
+
+.btn-green {
+  background: #27ae60;
+  color: #fff;
+}
+
+.hero-image img {
+  max-width: 420px;
+  width: 100%;
+}
+
+/* ---------------- WHY DONATE ---------------- */
+.why-donate {
+  text-align: center;
+  padding: 70px 20px;
+  background: #f9f9f9;
+}
+
+.why-donate h2 {
+  font-size: 32px;
+  margin-bottom: 40px;
+  color: #2c3e50;
+}
+
+.cards {
+  display: flex;
+  justify-content: center;
+  gap: 25px;
+  flex-wrap: wrap;
+}
+
+.card {
+  background: #fff;
+  padding: 30px;
+  border-radius: 12px;
+  width: 300px;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.08);
+  transition: transform 0.3s;
+}
+
+.card:hover {
+  transform: translateY(-8px);
+}
+
+.card .icon {
+  font-size: 40px;
+  margin-bottom: 10px;
+}
+
+.card h3 {
+  color: #e53935;
+  margin-bottom: 8px;
+}
+
+/* ---------------- SHARE EXPERIENCE ---------------- */
+.share {
+  display: flex;
+  justify-content: center;
+  padding: 70px 20px;
+  text-align: center;
+  background: #fff;
+}
+
+.share .leader-card {
+  width: 400px;
+  background: #fefefe;
+  padding: 25px;
+  border-radius: 10px;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+textarea {
+  width: 100%;
+  padding: 12px;
+  margin: 12px 0;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+  resize: none;
+  font-size: 15px;
+}
+
+.submit-btn {
+  background: #3498db;
+  color: white;
+  border: none;
+  padding: 10px 18px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+.submit-btn:hover {
+  background: #2b7fcc;
+}
+
+/* ---------------- MAP ---------------- */
+.map-card {
+  background: #fff;
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+  margin: 40px auto;
+  max-width: 600px;
+}
+
+.map-card h3 {
+  margin-bottom: 15px;
+  color: #2c3e50;
+}
+
+iframe {
+  width: 100%;
+  height: 260px;
+  border: 0;
+  border-radius: 10px;
+}
+
+/* ---------------- LEADERBOARD ---------------- */
+#lead {
+  text-align: center;
+  margin-top: 40px;
+  font-size: 28px;
+  color: #2c3e50;
+}
+
+.leaderboard {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  padding: 30px 20px 80px;
+}
+
+.leader-card {
+  width: 300px;
+  background: white;
+  padding: 25px;
+  margin: 15px;
+  border-radius: 12px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+}
+
+.leader-card h3 {
+  margin-bottom: 15px;
+  color: #333;
+}
+
+.leader-card input {
+  width: 100%;
+  padding: 10px;
+  margin: 8px 0;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+}
+
+.leader-card button {
+  background: #27ae60;
+  color: white;
+  border: none;
+  padding: 10px 15px;
+  border-radius: 6px;
+  margin: 5px;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+.leader-card button:hover {
+  background: #219150;
+}
+
+/* ---------------- RESPONSIVE ---------------- */
+@media (max-width: 768px) {
+  .hero {
+    flex-direction: column;
+    text-align: center;
+    padding: 60px 20px;
+  }
+
+  .hero-text {
+    max-width: 100%;
+  }
+
+  .cards {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .hero-image img {
+    max-width: 300px;
+  }
+}

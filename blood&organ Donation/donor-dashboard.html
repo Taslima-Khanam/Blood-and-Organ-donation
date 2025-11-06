@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Donor Dashboard</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+    body {
+      background: linear-gradient(135deg, #bc7fc2, #d6c4d5);
+      min-height: 100vh; display: flex; flex-direction: column;
+      align-items: center; justify-content: flex-start; padding: 30px;
+    }
+    header {
+      text-align: center; margin-bottom: 25px;
+    }
+    header h1 {
+      color: #fff; font-size: 2.5rem; font-weight: 700; letter-spacing: 1px;
+    }
+    main {
+      background: #fff; width: 100%; max-width: 550px;
+      border-radius: 16px; box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+      padding: 25px; text-align: center; position: relative;
+    }
+
+    /* Sections */
+    section { margin-bottom: 25px; }
+    h3, h4 { margin-bottom: 10px; }
+
+    .welcome-section h3 { font-size: 1.8rem; color: #d32f2f; }
+    .welcome-section p { font-size: 1rem; color: #666; }
+
+    .stats-section, .history-section, .leaderboard {
+      background: #f8f9fa; padding: 20px; border-radius: 10px;
+      box-shadow: inset 0 0 5px rgba(0,0,0,0.05);
+    }
+
+    table { width: 100%; border-collapse: collapse; margin-top: 10px; }
+    th, td { text-align: left; padding: 8px; color: #333; }
+    th { color: #666; }
+
+    #availability { font-weight: 600; color: #388e3c; }
+    .btn {
+      background: #1976d2; color: #fff; padding: 10px 20px;
+      border: none; border-radius: 8px; cursor: pointer;
+      margin-top: 10px; transition: background 0.3s;
+    }
+    .btn:hover { background: #0d47a1; }
+
+    .requests-section {
+      background: #fff3f3; padding: 15px; border-radius: 10px;
+      box-shadow: inset 0 0 5px rgba(0,0,0,0.05);
+    }
+    #requestsList p {
+      background: #ffe0e0; padding: 10px; border-radius: 6px;
+      margin: 5px 0; text-align: left; color: #333;
+    }
+
+    .logout-container { margin-top: 25px; text-align: center; }
+    .logout-container button {
+      background-color: #990505; color: #fff; padding: 10px 25px;
+      border: none; border-radius: 8px; font-size: 1rem; cursor: pointer;
+    }
+    .logout-container button:hover { background-color: #c62828; }
+
+    .leaderboard ul { list-style: none; text-align: left; padding-left: 10px; }
+    .leaderboard li {
+      padding: 6px 0; border-bottom: 1px solid #ddd;
+      display: flex; justify-content: space-between;
+    }
+
+    /* Profile modal */
+    .modal {
+      display: none; position: fixed; top: 0; left: 0;
+      width: 100%; height: 100%; background: rgba(0,0,0,0.6);
+      justify-content: center; align-items: center;
+    }
+    .modal-content {
+      background: white; padding: 25px; border-radius: 10px;
+      width: 90%; max-width: 400px; text-align: left;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    }
+    .close-btn { float: right; cursor: pointer; font-weight: bold; color: #555; }
+    .close-btn:hover { color: #000; }
+
+    input {
+      width: 100%; padding: 8px; margin: 5px 0 10px 0;
+      border-radius: 6px; border: 1px solid #ccc;
+    }
+
+    .progress-bar {
+      width: 100%; background: #eee; border-radius: 10px;
+      margin-top: 10px; overflow: hidden;
+    }
+    .progress {
+      height: 15px; background: #4caf50; width: 0%; color: white;
+      text-align: center; font-size: 12px;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>🩸 Donor Dashboard</h1>
+  </header>
+
+  <main>
+    <!-- Welcome Section -->
+    <section class="welcome-section">
+      <h3>Welcome, <span id="donorName"></span>!</h3>
+      <p>Thank you for being a lifesaver ❤</p>
+      <button class="btn" onclick="openProfile()">Edit Profile</button>
+    </section>
+
+    <!-- Donation Stats -->
+    <section class="stats-section">
+      <h4>Donation Stats</h4>
+      <table>
+        <tr><th>Total Donations:</th><td id="donationCount">0</td></tr>
+        <tr><th>Status:</th><td id="availability">Available</td></tr>
+      </table>
+      <button class="btn" onclick="toggleAvailability()">Toggle Availability</button>
+
+      <div class="progress-bar">
+        <div id="progress" class="progress">0/10</div>
+      </div>
+    </section>
+
+    <!-- Nearby Requests -->
+    <section class="requests-section">
+      <h4>Nearby Requests</h4>
+      <div id="requestsList">No requests found.</div>
+    </section>
+
+    <!-- Donation History -->
+    <section class="history-section">
+      <h4>Donation History</h4>
+      <table id="historyTable">
+        <tr><th>Date</th><th>Hospital</th><th>Status</th></tr>
+      </table>
+    </section>
+
+    <!-- Leaderboard -->
+    <section class="leaderboard">
+      <h4>🏆 Top Donors</h4>
+      <ul id="leaderboardList"><li>No data yet</li></ul>
+    </section>
+  </main>
+
+  <div class="logout-container">
+    <button onclick="logout()">Logout</button>
+  </div>
+
+  <!-- Profile Modal -->
+  <div class="modal" id="profileModal">
+    <div class="modal-content">
+      <span class="close-btn" onclick="closeProfile()">✖</span>
+      <h3>Edit Profile</h3>
+      <label>Name:</label>
+      <input type="text" id="editName">
+      <label>Blood Group:</label>
+      <input type="text" id="editBloodGroup">
+      <label>Location:</label>
+      <input type="text" id="editLocation">
+      <button class="btn" onclick="saveProfile()">Save</button>
+    </div>
+  </div>
+
+  <script>
+    // ===== Initialize =====
+    const currentUser = JSON.parse(localStorage.getItem("loggedInUser")) || {username: "Donor", bloodGroup:"A+", location:"City", totalDonations:4};
+    document.getElementById("donorName").textContent = currentUser.username;
+
+    // Set donation count & progress
+    document.getElementById("donationCount").textContent = currentUser.totalDonations || 0;
+    const progress = document.getElementById("progress");
+    const percent = Math.min((currentUser.totalDonations || 0) / 10 * 100, 100);
+    progress.style.width = percent + "%";
+    progress.textContent = `${currentUser.totalDonations}/10`;
+
+    // Availability toggle
+    function toggleAvailability() {
+      const span = document.getElementById("availability");
+      if (span.textContent === "Available") {
+        span.textContent = "Not Available";
+        span.style.color = "#d32f2f";
+      } else {
+        span.textContent = "Available";
+        span.style.color = "#388e3c";
+      }
+    }
+
+    // Load requests (fake sample data)
+    const requests = JSON.parse(localStorage.getItem("requests")) || [
+      { patient: "Rahim", bloodGroup: "A+", location: "City" },
+      { patient: "Karim", bloodGroup: "B+", location: "Town" }
+    ];
+    const nearby = requests.filter(r => r.location === currentUser.location);
+    const list = document.getElementById("requestsList");
+    if (nearby.length) {
+      list.innerHTML = nearby.map(r => `<p><b>${r.patient}</b> needs ${r.bloodGroup} blood at ${r.location}</p>`).join("");
+    }
+
+    // Donation history sample
+    const history = JSON.parse(localStorage.getItem("donationHistory")) || [
+      { date: "2025-10-10", hospital: "City Hospital", status: "Completed" },
+      { date: "2025-09-02", hospital: "Green Clinic", status: "Completed" }
+    ];
+    const historyTable = document.getElementById("historyTable");
+    history.forEach(h => {
+      historyTable.innerHTML += `<tr><td>${h.date}</td><td>${h.hospital}</td><td>${h.status}</td></tr>`;
+    });
+
+    // Leaderboard
+    const donors = JSON.parse(localStorage.getItem("donors")) || [
+      { username: "Ayesha", totalDonations: 8 },
+      { username: "Rahim", totalDonations: 5 },
+      { username: "Kamal", totalDonations: 4 }
+    ];
+    const topDonors = donors.sort((a,b)=>b.totalDonations - a.totalDonations).slice(0,5);
+    document.getElementById("leaderboardList").innerHTML = topDonors.map(d=>`<li><span>${d.username}</span><span>${d.totalDonations}</span></li>`).join("");
+
+    // Profile modal
+    function openProfile() {
+      document.getElementById("editName").value = currentUser.username;
+      document.getElementById("editBloodGroup").value = currentUser.bloodGroup;
+      document.getElementById("editLocation").value = currentUser.location;
+      document.getElementById("profileModal").style.display = "flex";
+    }
+    function closeProfile() {
+      document.getElementById("profileModal").style.display = "none";
+    }
+    function saveProfile() {
+      currentUser.username = document.getElementById("editName").value;
+      currentUser.bloodGroup = document.getElementById("editBloodGroup").value;
+      currentUser.location = document.getElementById("editLocation").value;
+      localStorage.setItem("loggedInUser", JSON.stringify(currentUser));
+      document.getElementById("donorName").textContent = currentUser.username;
+      alert("Profile updated!");
+      closeProfile();
+    }
+
+    // Logout
+    function logout() {
+      localStorage.removeItem("loggedInUser");
+      window.location.href = "index.html";
+    }
+  </script>
+
+</body>
+</html>

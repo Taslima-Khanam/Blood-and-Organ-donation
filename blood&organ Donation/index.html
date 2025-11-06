@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/png" href="logoOfPoject.png">
+  <title>Hope2Life</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Navbar -->
+  <header class="navbar">
+    <div class="logo">
+      <img src="images/logoOfPoject.png" id="img1"> Hope2Life
+    </div>
+    <nav>
+      <ul>
+       <li><a href="index.html" class="active">Home</a></li>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="donate.html">Donate Blood</a></li>
+        <li><a href="pledge.html">Pledge Organ</a></li>
+        <li><a href="hospital.html">Hospitals</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="hero-text">
+      <h1>Give Blood, Save Lives.<br>Pledge Organs,<br>Gift Futures.</h1>
+      <p>Join thousands of life-savers today.<br>Your one step can save many lives.</p>
+      <div class="hero-buttons">
+        <a href="registration.html" class="btn btn-red">Donate Now</a>
+        <a href="regfind.html" class="btn btn-green">Find Donor</a>
+      </div>
+    </div>
+    <div class="hero-image">
+      <img src="images/Healthcare Assistance Across Borders.png" alt="Doctor with patient donating blood" id="img2">
+    </div>
+  </section>
+
+  <!-- Why Donate Section -->
+  <section class="why-donate">
+    <h2>Why Donate?</h2>
+    <div class="cards">
+      <div class="card">
+        <div class="icon">🩸</div>
+        <h3>Blood</h3>
+        <p>Save lives by donating blood</p>
+      </div>
+      <div class="card">
+        <div class="icon">🫀</div>
+        <h3>Organ</h3>
+        <p>Gift a future by pledging organs</p>
+      </div>
+      <div class="card">
+        <div class="icon">
+          <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" fill="#e53935" viewBox="0 0 24 24">
+            <path d="M12 2a10 10 0 100 20 10 10 0 000-20zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/>
+          </svg>
+        </div>
+        <h3>Emergency</h3>
+        <p>Help in critical situations</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Share Experience Section -->
+  <section class="share">
+    <div class="leader-card">
+      <h3>Share your experience</h3>
+      <textarea id="experience" placeholder="Write here..."></textarea>
+      <button class="submit-btn" onclick="submitExperience()">Submit</button>
+      <p id="thankMsg" style="color:green; display:none;">✅ Thank you for sharing!</p>
+    </div>
+  </section>
+
+   <!-- Map -->
+      <div class="map-card">
+        <h3>Our Location</h3>
+        <iframe src="https://www.google.com/maps/embed?..." loading="lazy"></iframe>
+      </div>
+
+  <!-- Leaderboard Section -->
+  <h1 id="lead">Leaderboard</h1>
+  <section class="leaderboard">
+    <div class="leader-card">
+      <h3>🏆 Hall of Heroes</h3>
+
+      <!-- Input Form -->
+      <div class="lb-form">
+        <input type="text" id="donorName" placeholder="Donor name (e.g., Fahim)">
+        <input type="number" id="donationCount" placeholder="Donations" min="0">
+        <button class="btn" onclick="addOrUpdate()">Add/Update</button>
+        <button class="btn" onclick="incOne()">+1</button>
+        <button class="btn" onclick="decOne()">-1</button>
+        <button class="btn danger" onclick="removeDonor()">Remove</button>
+        <button class="btn outline" onclick="resetAll()">Reset All</button>
+      </div>
+
+      <!-- List -->
+      <ul id="leaderList" class="leader-list"></ul>
+    </div>
+  </section>
+
+  <!-- Scripts -->
+  <script src="script.js"></script>
+</body>
+</html>

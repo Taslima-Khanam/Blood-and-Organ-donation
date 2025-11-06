@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact Us - Hope2Life</title>
+  <style>
+    /* --- General Styles --- */
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: #f4f6f8;
+      color: #333;
+      line-height: 1.6;
+    }
+
+    a {
+      text-decoration: none;
+    }
+
+    h1, h3 {
+      margin: 0 0 10px;
+    }
+
+    /* --- Navbar --- */
+  /* --- Navbar (Centered Layout) --- */
+.navbar {
+  display: flex;
+  justify-content: center;   /* centers everything horizontally */
+  align-items: center;       /* vertically centers logo + menu */
+  gap: 40px;                 /* space between logo and links */
+  padding: 12px 30px;
+  background: #fff;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.navbar .brand {
+  font-size: 24px;
+  font-weight: 700;
+  color: #2fb36f;
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.navbar .brand img {
+  height: 35px;
+  width: auto;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 25px;
+}
+
+.nav-links a {
+  padding: 6px 12px;
+  font-weight: 600;
+  color: #333;
+  text-decoration: none;
+  border-radius: 4px;
+  transition: all 0.3s;
+}
+
+.nav-links a:hover {
+  background: #eafaf0;
+  color: #2fb36f;
+}
+
+.nav-links a.active {
+  background: #2fb36f;
+  color: #fff;
+}
+
+    /* --- Contact Section --- */
+    .contact-section {
+      max-width: 1200px;
+      margin: 50px auto;
+      padding: 20px;
+    }
+
+    .contact-section h1 {
+      text-align: center;
+      color: #2fb36f;
+      font-size: 36px;
+      margin-bottom: 10px;
+    }
+
+    .contact-section p {
+      text-align: center;
+      font-size: 16px;
+      color: #555;
+    }
+
+    /* --- Contact Container --- */
+    .contact-container {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 30px;
+      margin-top: 40px;
+    }
+
+    .contact-form,
+    .contact-info {
+      flex: 1;
+      min-width: 300px;
+      background: #fff;
+      padding: 30px;
+      border-radius: 10px;
+      box-shadow: 0 6px 15px rgba(0,0,0,0.05);
+    }
+
+    /* --- Form Styling --- */
+    .contact-form label {
+      display: block;
+      margin-top: 15px;
+      font-weight: 600;
+      color: #555;
+    }
+
+    .contact-form input,
+    .contact-form textarea,
+    .contact-form select {
+      width: 100%;
+      padding: 10px 12px;
+      margin-top: 5px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      transition: all 0.3s;
+      font-size: 14px;
+    }
+
+    .contact-form input:focus,
+    .contact-form textarea:focus,
+    .contact-form select:focus {
+      border-color: #2fb36f;
+      outline: none;
+      box-shadow: 0 0 5px rgba(47,179,111,0.3);
+    }
+
+    .contact-form button {
+      margin-top: 20px;
+      background: #2fb36f;
+      color: #fff;
+      border: none;
+      padding: 12px 20px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 16px;
+      font-weight: 600;
+      transition: all 0.3s;
+    }
+
+    .contact-form button:hover {
+      background: #28a063;
+    }
+
+    #formMsg {
+      margin-top: 10px;
+      font-weight: 600;
+    }
+
+    /* --- Contact Info Styling --- */
+    .contact-info h3 {
+      color: #2fb36f;
+      margin-bottom: 5px;
+    }
+
+    .contact-info p {
+      margin: 5px 0 15px;
+      color: #555;
+    }
+
+    .social-links a {
+      display: inline-block;
+      margin-right: 12px;
+      color: #2fb36f;
+      font-weight: 600;
+      transition: 0.3s;
+    }
+
+    .social-links a:hover {
+      color: #1f8c52;
+    }
+
+    /* Map */
+    .map-card {
+      margin-top: 24px; background: #fff; padding: 16px;
+      border-radius: 14px; border: 1px solid #eef2f6;
+      box-shadow: 0 2px 6px rgba(0,0,0,.04);
+    }
+    .map-card h3 { margin-bottom: 10px; font-size: 15px; color: #1c2a4a; }
+    iframe { border: 0; border-radius: 10px; width: 100%; height: 260px; }
+
+    /* --- Responsive --- */
+    @media(max-width: 900px) {
+      .contact-container {
+        flex-direction: column;
+      }
+    }
+
+  </style>
+</head>
+<body>
+
+  <header class="navbar">
+    <a class="brand" href="index.html">Hope2Life</a>
+    <nav class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="about.html">About Us</a>
+      <a href="donate.html">Donate Blood</a>
+      <a href="pledge.html">Pledge Organ</a>
+      <a href="hospital.html">Hospitals</a>
+      <a href="contact.html" class="active">Contact</a>
+    </nav>
+  </header>
+
+  <section class="contact-section" aria-labelledby="contact-heading">
+    <h1>Contact Us</h1>
+    <p>We’d love to hear from you. Fill out the form below or use the information provided.</p>
+
+    <div class="contact-container">
+      <!-- Contact Form -->
+      <div class="contact-form">
+        <form id="contactForm">
+          <label for="name">Full Name</label>
+          <input type="text" id="name" name="name" placeholder="Your Name" required>
+
+          <label for="email">Email Address</label>
+          <input type="email" id="email" name="email" placeholder="Your Email" required>
+
+          <label for="subject">Subject</label>
+          <select id="subject" name="subject" required>
+            <option value="">Select Subject</option>
+            <option value="general">General Inquiry</option>
+            <option value="donation">Donation</option>
+            <option value="volunteer">Volunteer</option>
+            <option value="feedback">Feedback</option>
+          </select>
+
+          <label for="message">Your Message</label>
+          <textarea id="message" name="message" rows="5" placeholder="Write your message here..." required></textarea>
+
+          <button type="submit">Send Message</button>
+        </form>
+        <p id="formMsg" style="color:green;"></p>
+      </div>
+
+      <!-- Contact Info -->
+      <div class="contact-info">
+        <h3>Our Office</h3>
+        <p>Hope2Life Headquarters</p>
+        <p>123 Health Street, Dhaka, Bangladesh</p>
+
+        <h3>Office Hours</h3>
+        <p>Mon - Fri: 9:00 AM - 6:00 PM</p>
+        <p>Sat: 10:00 AM - 2:00 PM</p>
+        <p>Sun: Closed</p>
+
+        <h3>Call Us</h3>
+        <p>+880 1234 567 890</p>
+
+        <h3>Email</h3>
+        <p>info@hope2life.org</p>
+
+        <h3>WhatsApp</h3>
+        <p><a href="https://wa.me/8801234567890" target="_blank">Chat with us on WhatsApp</a></p>
+
+        <h3>Follow Us</h3>
+        <div class="social-links">
+          <a href="#">Facebook</a>
+          <a href="#">Instagram</a>
+          <a href="#">Twitter</a>
+          <a href="#">LinkedIn</a>
+        </div>
+      </div>
+    </div>
+
+   <!-- Map -->
+      <div class="map-card">
+        <h3>Our Location</h3>
+        <iframe src="https://www.google.com/maps/embed?..." loading="lazy"></iframe>
+      </div>
+  </section>
+
+  <script>
+    // Front-end form handling
+    document.getElementById('contactForm').addEventListener('submit', function (e) {
+      e.preventDefault();
+      document.getElementById('formMsg').innerText = 'Thank you! Your message has been sent.';
+      this.reset();
+    });
+  </script>
+
+</body>
+</html>

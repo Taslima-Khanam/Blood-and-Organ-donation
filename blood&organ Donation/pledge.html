@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Organ Donation & Request System</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #eef6f9;
+      margin: 0;
+      padding: 0;
+      text-align: center;
+    }
+ /* Navbar */
+/* --- Navbar (Centered Layout) --- */
+.navbar {
+  display: flex;
+  justify-content: center;   /* centers everything horizontally */
+  align-items: center;       /* vertically centers logo + menu */
+  gap: 40px;                 /* space between logo and links */
+  padding: 12px 30px;
+  background: #fff;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.navbar .brand {
+  font-size: 24px;
+  font-weight: 700;
+  color: #2fb36f;
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.navbar .brand img {
+  height: 35px;
+  width: auto;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 25px;
+}
+
+.nav-links a {
+  padding: 6px 12px;
+  font-weight: 600;
+  color: #333;
+  text-decoration: none;
+  border-radius: 4px;
+  transition: all 0.3s;
+}
+
+.nav-links a:hover {
+  background: #eafaf0;
+  color: #2fb36f;
+}
+
+.nav-links a.active {
+  background: #2fb36f;
+  color: #fff;
+}
+    h2 {
+      color: #2c3e50;
+    }
+
+    .btn {
+      padding: 12px 25px;
+      font-size: 18px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      margin: 15px;
+      color: white;
+      font-weight: bold;
+    }
+
+    .donate-btn {
+      background-color: #27ae60;
+    }
+
+    .need-btn {
+      background-color: #e74c3c;
+    }
+
+    .section {
+      display: none;
+      background: white;
+      max-width: 700px;
+      margin: 30px auto;
+      padding: 25px;
+      border-radius: 10px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      text-align: left;
+    }
+
+    input, select {
+      width: 95%;
+      padding: 10px;
+      margin-bottom: 10px;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+    }
+
+    button[type="submit"] {
+      background: #27ae60;
+      color: white;
+      padding: 10px 20px;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 16px;
+    }
+
+    #donorList table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+    }
+
+    #donorList th, #donorList td {
+      border: 1px solid #ccc;
+      padding: 8px;
+      text-align: center;
+    }
+
+    #message, #reqMessage {
+      color: green;
+      text-align: center;
+      display: none;
+      font-weight: bold;
+    }
+
+    .search-bar {
+      width: 95%;
+      padding: 10px;
+      border-radius: 5px;
+      border: 1px solid #aaa;
+      margin-bottom: 15px;
+    }
+
+    .highlight {
+      text-align: center;
+      font-size: 22px;
+      font-weight: bold;
+      color: #2c3e50;
+      margin-bottom: 20px;
+    }
+  </style>
+</head>
+<body>
+
+     <!-- Navbar -->
+  <header class="navbar">
+    <a class="brand" href="index.html">Hope2Life</a>
+    <nav class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="about.html">About Us</a>
+      <a href="donate.html">Donate Blood</a>
+      <a href="pledge.html" class="active">Pledge Organ</a>
+      <a href="hospital.html" >Hospitals</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </header>
+  <h2>Organ Donation Platform</h2>
+
+  <button class="btn donate-btn" onclick="showSection('donateSection')">I Want to Donate Organ</button>
+  <button class="btn need-btn" onclick="showSection('needSection')">I Need an Organ</button>
+
+  <!-- Donate Section -->
+  <div id="donateSection" class="section">
+    <div class="highlight">🩵 I Want to Donate Organ</div>
+    <form id="donorForm">
+      <input type="text" id="donorName" placeholder="Full Name" required>
+      <input type="email" id="donorEmail" placeholder="Email Address" required>
+      <input type="text" id="donorAddress" placeholder="Address" required>
+      <input type="text" id="donorCity" placeholder="City" required>
+      <select id="donorOrgan" required>
+        <option value="">Select Organ to Donate</option>
+        <option value="Kidney">Kidney</option>
+        <option value="Heart">Heart</option>
+        <option value="Liver">Liver</option>
+        <option value="Lungs">Lungs</option>
+        <option value="Cornea">Cornea</option>
+      </select>
+      <button type="submit">Submit Pledge</button>
+    </form>
+    <p id="message">✅ Pledge saved successfully!</p>
+  </div>
+
+  <!-- Need Section -->
+  <div id="needSection" class="section">
+    <div class="highlight">❤ I Need an Organ</div>
+    <input type="text" id="searchOrgan" class="search-bar" placeholder="Search by Organ name (e.g., Kidney)">
+    
+    <div id="donorList"></div>
+
+    <div id="requestFormContainer" style="display:none; margin-top:20px;">
+      <h4>Send Request</h4>
+      <form id="requestForm">
+        <input type="text" id="reqName" placeholder="Your Name" required>
+        <input type="email" id="reqEmail" placeholder="Your Email" required>
+        <input type="text" id="reqAddress" placeholder="Your Address" required>
+        <input type="text" id="reqOrgan" placeholder="Organ Needed" required readonly>
+        <button type="submit">Send Request</button>
+      </form>
+      <p id="reqMessage">✅ Request Sent Successfully!</p>
+    </div>
+  </div>
+
+  <script>
+    console.log("✅ pledge.js running");
+
+    // Load from localStorage
+    let donors = JSON.parse(localStorage.getItem('donors')) || [];
+    let requests = JSON.parse(localStorage.getItem('requests')) || [];
+
+    function showSection(id) {
+      document.getElementById('donateSection').style.display = 'none';
+      document.getElementById('needSection').style.display = 'none';
+      document.getElementById(id).style.display = 'block';
+      document.getElementById('message').style.display = 'none';
+      document.getElementById('reqMessage').style.display = 'none';
+    }
+
+    // Donor Form Submit
+    document.getElementById('donorForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+
+      const donor = {
+        name: document.getElementById('donorName').value,
+        email: document.getElementById('donorEmail').value,
+        address: document.getElementById('donorAddress').value,
+        city: document.getElementById('donorCity').value,
+        organ: document.getElementById('donorOrgan').value
+      };
+
+      donors.push(donor);
+      localStorage.setItem('donors', JSON.stringify(donors));
+
+      console.log("💾 Donor saved:", donor);
+      console.log("📦 All donors:", donors);
+
+      this.reset();
+      const msg = document.getElementById('message');
+      msg.style.display = 'block';
+      setTimeout(() => { msg.style.display = 'none'; }, 3000);
+    });
+
+    // Search Function
+    document.getElementById('searchOrgan').addEventListener('input', function() {
+      const query = this.value.toLowerCase().trim();
+      const donorList = document.getElementById('donorList');
+      donorList.innerHTML = "";
+
+      donors = JSON.parse(localStorage.getItem('donors')) || [];
+      const filtered = donors.filter(d => d.organ.toLowerCase().includes(query));
+
+      if (filtered.length === 0) {
+        donorList.innerHTML = "<p>No donors found for this organ.</p>";
+        return;
+      }
+
+      let table = "<table><tr><th>Name</th><th>Address</th><th>City</th><th>Organ</th><th>Action</th></tr>";
+      filtered.forEach(d => {
+        table += `
+          <tr>
+            <td>${d.name}</td>
+            <td>${d.address}</td>
+            <td>${d.city}</td>
+            <td>${d.organ}</td>
+            <td><button onclick="openRequestForm('${d.organ}', '${d.name}', '${d.email}')">Send Request</button></td>
+          </tr>`;
+      });
+      table += "</table>";
+      donorList.innerHTML = table;
+    });
+
+    // Open Request Form
+    function openRequestForm(organ, donorName, donorEmail) {
+      document.getElementById('requestFormContainer').style.display = 'block';
+      document.getElementById('reqOrgan').value = organ;
+      document.getElementById('requestForm').setAttribute('data-donor', JSON.stringify({ donorName, donorEmail }));
+    }
+
+    // Request Form Submit
+    document.getElementById('requestForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+
+      const donorData = JSON.parse(this.getAttribute('data-donor') || "{}");
+
+      const newRequest = {
+        name: document.getElementById('reqName').value,
+        email: document.getElementById('reqEmail').value,
+        address: document.getElementById('reqAddress').value,
+        organ: document.getElementById('reqOrgan').value,
+        donorName: donorData.donorName || "Unknown",
+        donorEmail: donorData.donorEmail || "Unknown",
+        date: new Date().toLocaleString()
+      };
+
+      requests.push(newRequest);
+      localStorage.setItem('requests', JSON.stringify(requests));
+
+      console.log("📨 Request saved:", newRequest);
+
+      const reqMsg = document.getElementById('reqMessage');
+      reqMsg.style.display = 'block';
+      setTimeout(() => { reqMsg.style.display = 'none'; }, 3000);
+
+      this.reset();
+    });
+  </script>
+
+</body>
+</html>

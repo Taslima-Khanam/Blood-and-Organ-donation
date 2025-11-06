@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hope2Life — Admin Panel</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f6f8fb;
+      margin:0;
+      padding:0;
+    }
+    header {
+      background:#2fb36f;
+      color:#fff;
+      padding:16px 24px;
+      text-align:center;
+      font-size:22px;
+      font-weight:bold;
+    }
+    main { max-width:1100px; margin:20px auto; padding:0 16px; }
+
+    section { background:#fff; padding:20px; border-radius:12px; margin-bottom:20px; box-shadow:0 4px 10px rgba(0,0,0,0.05); }
+
+    h2 { margin-bottom:12px; color:#1c2a4a; }
+    table { width:100%; border-collapse:collapse; }
+    table, th, td { border:1px solid #ccc; }
+    th, td { padding:8px 12px; text-align:left; }
+    th { background:#f0f3f6; }
+
+    .stats { display:flex; gap:16px; justify-content:space-around; }
+    .stat-box { background:#2fb36f; color:#fff; padding:20px; border-radius:12px; flex:1; text-align:center; font-size:18px; font-weight:bold; }
+    .stat-box span { display:block; font-size:28px; margin-top:6px; }
+
+    ul.leader-list { list-style:none; padding:0; }
+    ul.leader-list li { background:#f0f3f6; padding:10px 12px; margin-bottom:6px; border-radius:8px; display:flex; justify-content:space-between; }
+
+    button { padding:6px 12px; border:none; border-radius:8px; cursor:pointer; font-weight:600; }
+    .btn-delete { background:#e53935; color:#fff; }
+    .btn-delete:hover { background:#c62828; }
+  </style>
+</head>
+<body>
+
+<header>Hope2Life Admin Panel</header>
+
+<main>
+  <!-- Stats Section -->
+  <section>
+    <div class="stats">
+      <div class="stat-box">Total Donations <span id="totalDonations">0</span></div>
+      <div class="stat-box">Active Donors <span id="activeDonors">0</span></div>
+      <div class="stat-box">Hospitals <span id="totalHospitals">0</span></div>
+    </div>
+  </section>
+
+  <!-- Users Section -->
+  <section>
+    <h2>Registered Users</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Username</th>
+          <th>Email</th>
+          <th>Role</th>
+          <th>Blood Group</th>
+          <th>Location</th>
+          <th>Phone</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody id="usersTableBody"></tbody>
+    </table>
+  </section>
+
+  <!-- Leaderboard Section -->
+  <section>
+    <h2>Leaderboard</h2>
+    <ul id="leaderboard" class="leader-list"></ul>
+  </section>
+</main>
+
+<script>
+  // Demo stats
+  let totalDonations = 145;
+  let activeDonors = 72;
+  let totalHospitals = 18;
+
+  document.getElementById("totalDonations").innerText = totalDonations;
+  document.getElementById("activeDonors").innerText = activeDonors;
+  document.getElementById("totalHospitals").innerText = totalHospitals;
+
+  // Show all users from localStorage
+  function loadUsers() {
+    const tbody = document.getElementById("usersTableBody");
+    tbody.innerHTML = ""; // clear table
+
+    for (let i=0; i<localStorage.length; i++) {
+      const key = localStorage.key(i);
+      try {
+        const user = JSON.parse(localStorage.getItem(key));
+        if(user && user.username) {
+          const tr = document.createElement("tr");
+          tr.innerHTML = `
+            <td>${user.username}</td>
+            <td>${user.email}</td>
+            <td>${user.role}</td>
+            <td>${user.bloodGroup || '-'}</td>
+            <td>${user.location || '-'}</td>
+            <td>${user.phone || '-'}</td>
+            <td><button class="btn-delete" onclick="deleteUser('${user.username}')">Delete</button></td>
+          `;
+          tbody.appendChild(tr);
+        }
+      } catch(err){ }
+    }
+  }
+
+  function deleteUser(username){
+    if(confirm(`Are you sure you want to delete ${username}?`)){
+      localStorage.removeItem(username);
+      loadUsers();
+      alert(`${username} deleted!`);
+    }
+  }
+
+  // Demo Leaderboard
+  const leaderboardData = [
+    { name: "Rahim", donations: 12 },
+    { name: "Karim", donations: 9 },
+    { name: "Mitu", donations: 7 }
+  ];
+
+  function loadLeaderboard(){
+    const ul = document.getElementById("leaderboard");
+    ul.innerHTML = "";
+    leaderboardData.forEach(item=>{
+      const li = document.createElement("li");
+      li.innerHTML = `<span>${item.name}</span> <span>Donations: ${item.donations}</span>`;
+      ul.appendChild(li);
+    });
+  }
+
+  loadUsers();
+  loadLeaderboard();
+</script>
+
+</body>
+</html>

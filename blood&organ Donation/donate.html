@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Donate Blood</title>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f6f6f6;
+      margin: 0;
+      padding: 20px;
+    }
+
+    
+    /* --- Navbar --- */
+  /* --- Navbar (Centered Layout) --- */
+.navbar {
+  display: flex;
+  justify-content: center;   /* centers everything horizontally */
+  align-items: center;       /* vertically centers logo + menu */
+  gap: 40px;                 /* space between logo and links */
+  padding: 12px 30px;
+  background: #fff;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.navbar .brand {
+  font-size: 24px;
+  font-weight: 700;
+  color: #2fb36f;
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.navbar .brand img {
+  height: 35px;
+  width: auto;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 25px;
+}
+
+.nav-links a {
+  padding: 6px 12px;
+  font-weight: 600;
+  color: #333;
+  text-decoration: none;
+  border-radius: 4px;
+  transition: all 0.3s;
+}
+
+.nav-links a:hover {
+  background: #eafaf0;
+  color: #2fb36f;
+}
+
+.nav-links a.active {
+  background: #2fb36f;
+  color: #fff;
+}
+    h1, h2 {
+      text-align: center;
+      color: #0ced3d;
+    }
+
+    .patient-section, .form-section {
+      background: white;
+      padding: 20px;
+      margin: 25px auto;
+      border-radius: 8px;
+      width: 85%;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+    th, td {
+      padding: 10px;
+      border-bottom: 1px solid #ccc;
+      text-align: center;
+    }
+
+    form {
+      display: flex;
+      flex-direction: column;
+    }
+    label {
+      margin: 10px 0 4px;
+    }
+    input {
+      padding: 8px;
+      border: 1px solid #aaa;
+      border-radius: 4px;
+    }
+    button {
+      margin-top: 15px;
+      padding: 10px;
+      background: #f13806;
+      border: none;
+      color: white;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #f63d05;
+    }
+
+
+  </style>
+</head>
+<body>
+
+<header class="navbar">
+    <a class="brand" href="index.html">Hope2Life</a>
+    <nav class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="about.html">About Us</a>
+      <a href="donate.html" class="active">Donate Blood</a>
+      <a href="pledge.html">Pledge Organ</a>
+      <a href="hospital.html">Hospitals</a>
+      <a href="contact.html" >Contact</a>
+    </nav>
+  </header>
+
+  <h1>Donate Blood</h1>
+
+  <section class="patient-section">
+    <h2>Patients Who Need Blood</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Patient Name</th>
+          <th>Blood Group</th>
+          <th>Hospital</th>
+          <th>Location</th>
+          <th>Deadline</th>
+          <th>Contact</th>
+        </tr>
+      </thead>
+      <tbody id="patient-table"></tbody>
+    </table>
+  </section>
+
+  <hr>
+
+  <section class="form-section">
+    <h2>Apply to Donate Blood</h2>
+
+    <form id="donateForm">
+      <label>Your Name</label>
+      <input type="text" id="name" required>
+
+      <label>Your Blood Group</label>
+      <input type="text" id="bloodGroup" required>
+
+      <label>Your Phone Number</label>
+      <input type="text" id="phone" required>
+
+      <label>Patient Name You Want to Help</label>
+      <input type="text" id="patientName" required>
+
+      <label>Date</label>
+      <input type="date" id="date" required>
+
+      <button type="submit">Submit</button>
+    </form>
+  </section>
+
+  <script>
+    // Patient Data (Static Example)
+    const patients = [
+      { name: "Rahim", group: "A+", hospital: "City Hospital", location: "Dhaka", deadline: "2025-10-30", contact: "01700000000" },
+      { name: "Karim", group: "O-", hospital: "Square Hospital", location: "Dhaka", deadline: "2025-10-28", contact: "01611111111" },
+      { name: "Maria", group: "B+", hospital: "CMH", location: "Chittagong", deadline: "2025-10-26", contact: "01822222222" }
+    ];
+
+    const table = document.getElementById("patient-table");
+
+    patients.forEach(p => {
+      const expired = new Date() > new Date(p.deadline) ? "⚠ (Expired)" : "";
+      const row = `<tr>
+        <td>${p.name}</td>
+        <td>${p.group}</td>
+        <td>${p.hospital}</td>
+        <td>${p.location}</td>
+        <td>${p.deadline} ${expired}</td>
+        <td>${p.contact}</td>
+      </tr>`;
+      table.innerHTML += row;
+    });
+
+
+    // ==========================
+    // ✅ SAVE DONOR REQUEST TO LOCAL STORAGE
+    // ==========================
+    let donorRequests = JSON.parse(localStorage.getItem("donorRequests")) || [];
+
+    document.getElementById("donateForm").addEventListener("submit", function(e){
+      e.preventDefault();
+
+      const request = {
+        donorName: document.getElementById("name").value.trim(),
+        donorGroup: document.getElementById("bloodGroup").value.trim(),
+        donorPhone: document.getElementById("phone").value.trim(),
+        patientTarget: document.getElementById("patientName").value.trim(),
+        deadline: document.getElementById("deadline").value,
+        date: new Date().toLocaleString()
+      };
+
+      donorRequests.push(request);
+      localStorage.setItem("donorRequests", JSON.stringify(donorRequests));
+
+      alert("✅ Request Submitted & Saved with Deadline!");
+      this.reset();
+    });
+  </script>
+
+</body>
+</html>

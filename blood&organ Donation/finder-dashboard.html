@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Finder Dashboard</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+
+    body {
+      background: linear-gradient(135deg, #5058c9, #7d75f1);
+      min-height: 100vh; display: flex; flex-direction: column;
+      align-items: center; justify-content: flex-start; padding: 30px;
+      transition: 0.4s;
+    }
+
+    body.dark {
+      background: linear-gradient(135deg, #2e2e2e, #4b4b4b);
+      color: #eee;
+    }
+
+    header { text-align: center; margin-bottom: 25px; }
+    header h1 { color: #fff; font-size: 2.5rem; font-weight: 700; }
+
+    main {
+      background: #fff; width: 100%; max-width: 600px;
+      border-radius: 16px; box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+      padding: 25px; text-align: center;
+      transition: 0.3s;
+    }
+    body.dark main { background: #333; color: #eee; }
+
+    section { margin-bottom: 25px; }
+    h3, h4 { margin-bottom: 10px; }
+
+    .welcome-section h3 { font-size: 1.8rem; color: #d32f2f; }
+    .welcome-section p { font-size: 1rem; color: #666; }
+
+    .stats-box {
+      background: #f3f5ff; padding: 15px; border-radius: 10px;
+      display: flex; justify-content: space-around;
+      font-weight: 600; color: #333; margin-bottom: 20px;
+    }
+    body.dark .stats-box { background: #444; color: #fff; }
+
+    .search-section input {
+      padding: 10px 12px; margin: 5px; border-radius: 8px; border: 1px solid #ccc;
+      width: calc(50% - 14px);
+    }
+
+    .search-section button, .btn {
+      padding: 10px 20px; background: #1976d2; color: #fff; border: none;
+      border-radius: 8px; font-weight: 600; cursor: pointer; transition: 0.3s;
+    }
+    .btn:hover, .search-section button:hover { background: #0d47a1; }
+
+    #results p {
+      background: #e0f7fa; padding: 10px; border-radius: 6px;
+      margin: 5px 0; text-align: left; color: #333;
+      display: flex; justify-content: space-between; align-items: center;
+    }
+
+    .contact-btn {
+      background: #4caf50; color: #fff; border: none;
+      border-radius: 6px; padding: 6px 12px; cursor: pointer;
+      font-size: 0.85rem;
+    }
+    .contact-btn:hover { background: #388e3c; }
+
+    .request-section form input {
+      padding: 10px 12px; margin: 5px 0; border-radius: 8px;
+      border: 1px solid #ccc; width: 90%;
+    }
+
+    .request-section form button {
+      padding: 10px 20px; margin-top: 10px; background: #d32f2f;
+      color: #fff; border: none; border-radius: 8px;
+      font-weight: 600; cursor: pointer; transition: 0.3s;
+    }
+    .request-section form button:hover { background: #b71c1c; }
+
+    .history-section p {
+      background: #fff3f3; padding: 10px; border-radius: 6px;
+      margin: 5px 0; text-align: left; color: #333;
+    }
+
+    .logout-container { margin-top: 25px; text-align: center; }
+    .logout-container button {
+      background-color: #990505; color: #fff; padding: 10px 25px;
+      border: none; border-radius: 8px; font-size: 1rem; cursor: pointer;
+    }
+    .logout-container button:hover { background-color: #c62828; }
+
+    .toggle-mode {
+      position: absolute; top: 20px; right: 20px; background: #fff;
+      border-radius: 50%; width: 35px; height: 35px; border: none;
+      cursor: pointer; font-size: 1.2rem;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+    }
+
+    /* Profile Modal */
+    .modal {
+      display: none; position: fixed; top: 0; left: 0;
+      width: 100%; height: 100%; background: rgba(0,0,0,0.6);
+      justify-content: center; align-items: center;
+    }
+    .modal-content {
+      background: white; padding: 25px; border-radius: 10px;
+      width: 90%; max-width: 400px; text-align: left;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    }
+    .close-btn { float: right; cursor: pointer; font-weight: bold; color: #555; }
+    .close-btn:hover { color: #000; }
+    input { width: 100%; padding: 8px; margin: 5px 0 10px 0; border-radius: 6px; border: 1px solid #ccc; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>❤️ Finder Dashboard</h1>
+  </header>
+
+  <button class="toggle-mode" onclick="toggleMode()">🌙</button>
+
+  <main>
+    <section class="welcome-section">
+      <h3>Welcome, <span id="finderName"></span>!</h3>
+      <p>Find donors and save lives 💖</p>
+      <button class="btn" onclick="openProfile()">Edit Profile</button>
+    </section>
+
+    <div class="stats-box">
+      <div>🩸 Requests: <span id="totalRequests">0</span></div>
+      <div>✅ Completed: <span id="completedRequests">0</span></div>
+    </div>
+
+    <section class="search-section">
+      <h4>Search for Donors</h4>
+      <input id="bloodSearch" placeholder="Blood Group (A+, B+, O-)">
+      <input id="locSearch" placeholder="Location">
+      <button onclick="searchDonors()">Search</button>
+      <div id="results"></div>
+    </section>
+
+    <section class="request-section">
+      <h4>Emergency Blood Request</h4>
+      <form onsubmit="addRequest(event)">
+        <input id="patientName" placeholder="Patient Name" required>
+        <input id="patientBlood" placeholder="Blood Group" required>
+        <input id="patientLocation" placeholder="Location" required>
+        <button type="submit">Send Request</button>
+      </form>
+    </section>
+
+    <section class="history-section">
+      <h4>🕓 My Request History</h4>
+      <div id="myRequests"></div>
+    </section>
+  </main>
+
+  <div class="logout-container">
+    <button onclick="logout()">Logout</button>
+  </div>
+
+  <!-- Profile Modal -->
+  <div class="modal" id="profileModal">
+    <div class="modal-content">
+      <span class="close-btn" onclick="closeProfile()">✖</span>
+      <h3>Edit Profile</h3>
+      <label>Name:</label>
+      <input type="text" id="editName">
+      <label>Location:</label>
+      <input type="text" id="editLocation">
+      <button class="btn" onclick="saveProfile()">Save</button>
+    </div>
+  </div>
+
+  <script>
+    const currentUser = JSON.parse(localStorage.getItem("loggedInUser")) || { username: "Finder", location: "City" };
+    document.getElementById("finderName").textContent = currentUser.username;
+
+    // Search Donors
+    function searchDonors() {
+      const blood = document.getElementById("bloodSearch").value.trim().toLowerCase();
+      const loc = document.getElementById("locSearch").value.trim().toLowerCase();
+      const resultsDiv = document.getElementById("results");
+
+      const donors = JSON.parse(localStorage.getItem("donors")) || [
+        { username: "Rahim", bloodGroup: "A+", location: "City", available: true },
+        { username: "Kamal", bloodGroup: "O-", location: "Town", available: false }
+      ];
+
+      const matches = donors.filter(d =>
+        (!blood || d.bloodGroup.toLowerCase().includes(blood)) &&
+        (!loc || d.location.toLowerCase().includes(loc))
+      );
+
+      resultsDiv.innerHTML = matches.length
+        ? matches.map(d => `
+          <p>🩸 ${d.username} — ${d.bloodGroup} (${d.location})
+          ${d.available ? `<button class="contact-btn" onclick="contactDonor('${d.username}')">Request</button>` : '<span style="color:#999;">(Unavailable)</span>'}</p>
+        `).join("")
+        : "<p>No donors found.</p>";
+    }
+
+    // Request Donor Contact
+    function contactDonor(name) {
+      alert(`📞 You can contact donor ${name} through the organization helpline.`);
+    }
+
+    // Add Request
+    function addRequest(e) {
+      e.preventDefault();
+      const patient = document.getElementById("patientName").value;
+      const bloodGroup = document.getElementById("patientBlood").value;
+      const location = document.getElementById("patientLocation").value;
+      const newReq = { patient, bloodGroup, location, requestedBy: currentUser.username, status: "Pending" };
+
+      const requests = JSON.parse(localStorage.getItem("requests")) || [];
+      requests.push(newReq);
+      localStorage.setItem("requests", JSON.stringify(requests));
+
+      showMyRequests();
+      e.target.reset();
+      alert("✅ Emergency request sent!");
+    }
+
+    // Show My Requests
+    function showMyRequests() {
+      const all = JSON.parse(localStorage.getItem("requests")) || [];
+      const mine = all.filter(r => r.requestedBy === currentUser.username);
+      const div = document.getElementById("myRequests");
+      div.innerHTML = mine.length
+        ? mine.map(r => `<p>${r.patient} — ${r.bloodGroup} (${r.location}) <b>[${r.status}]</b></p>`).join("")
+        : "<p>No requests yet.</p>";
+
+      document.getElementById("totalRequests").textContent = mine.length;
+      document.getElementById("completedRequests").textContent = mine.filter(r => r.status === "Completed").length;
+    }
+
+    // Profile Modal
+    function openProfile() {
+      document.getElementById("editName").value = currentUser.username;
+      document.getElementById("editLocation").value = currentUser.location;
+      document.getElementById("profileModal").style.display = "flex";
+    }
+    function closeProfile() { document.getElementById("profileModal").style.display = "none"; }
+    function saveProfile() {
+      currentUser.username = document.getElementById("editName").value;
+      currentUser.location = document.getElementById("editLocation").value;
+      localStorage.setItem("loggedInUser", JSON.stringify(currentUser));
+      document.getElementById("finderName").textContent = currentUser.username;
+      alert("Profile updated!");
+      closeProfile();
+    }
+
+    // Dark Mode Toggle
+    function toggleMode() { document.body.classList.toggle("dark"); }
+
+    // Logout
+    function logout() {
+      localStorage.removeItem("loggedInUser");
+      window.location.href = "index.html";
+    }
+
+    showMyRequests();
+  </script>
+</body>
+</html>

@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About Us - Blood & Organ Donation</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: "Poppins", sans-serif;
+      background: linear-gradient(135deg, #ff9a9e, #fad0c4, #c9d6ff);
+      min-height: 100vh;
+    }
+
+/* Navbar */
+/* --- Navbar (Centered Layout) --- */
+.navbar {
+  display: flex;
+  justify-content: center;   /* centers everything horizontally */
+  align-items: center;       /* vertically centers logo + menu */
+  gap: 40px;                 /* space between logo and links */
+  padding: 12px 30px;
+  background: #fff;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.navbar .brand {
+  font-size: 24px;
+  font-weight: 700;
+  color: #2fb36f;
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.navbar .brand img {
+  height: 35px;
+  width: auto;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 25px;
+}
+
+.nav-links a {
+  padding: 6px 12px;
+  font-weight: 600;
+  color: #333;
+  text-decoration: none;
+  border-radius: 4px;
+  transition: all 0.3s;
+}
+
+.nav-links a:hover {
+  background: #eafaf0;
+  color: #2fb36f;
+}
+
+.nav-links a.active {
+  background: #2fb36f;
+  color: #fff;
+}
+
+
+    /* About Section */
+    .about-section {
+      max-width: 900px;
+      margin: 120px auto 50px;
+      padding: 40px;
+      background: #fff;
+      border-radius: 20px;
+      box-shadow: 0 6px 30px rgba(0,0,0,0.15);
+      text-align: center;
+      animation: fadeInUp 1s ease;
+    }
+    .about-section h1 {
+      font-size: 36px;
+      margin-bottom: 20px;
+      color: #333;
+    }
+    .about-section p {
+      font-size: 17px;
+      line-height: 1.8;
+      color: #555;
+      margin-bottom: 20px;
+    }
+    .highlight {
+      color: #e53935;
+      font-weight: bold;
+    }
+
+    /* Icons Section */
+    .features {
+      display: flex;
+      justify-content: space-around;
+      margin-top: 30px;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+    .feature-box {
+      flex: 1 1 200px;
+      background: #f5f7ff;
+      padding: 20px;
+      border-radius: 15px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+      transition: transform 0.3s;
+    }
+    .feature-box:hover {
+      transform: translateY(-8px);
+    }
+    .feature-box i {
+      font-size: 35px;
+      color: #7494ec;
+      margin-bottom: 10px;
+    }
+    .feature-box h3 {
+      margin-bottom: 10px;
+      color: #333;
+    }
+    .feature-box p {
+      font-size: 14px;
+      color: #666;
+    }
+
+    /* Animation */
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Read More Button */
+    .read-more {
+      background: #7494ec;
+      color: #fff;
+      border: none;
+      padding: 12px 20px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 16px;
+      font-weight: 600;
+      transition: 0.3s;
+    }
+    .read-more:hover {
+      background: #4a6bdc;
+    }
+    .hidden-text {
+      display: none;
+      margin-top: 20px;
+      color: #444;
+      line-height: 1.7;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <header class="navbar">
+    <a class="brand" href="index.html"><span></span>Hope2Life</a>
+    <nav class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="about.html"  class="active">About Us</a>
+      <a href="donate.html">Donate Blood</a>
+      <a href="pledge.html">Pledge Organ</a>
+      <a href="hospital.html" >Hospitals</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </header>
+
+  <!-- About Section -->
+  <div class="about-section">
+    <h1>About Us</h1>
+    <p>
+      We are a <span class="highlight">trusted Blood & Organ Donation Platform</span> dedicated to saving lives. 
+      Our mission is to make donation <span class="highlight">faster, safer and easier</span> by bringing donors, 
+      patients and hospitals together in one secure system.
+    </p>
+
+    <button class="read-more" onclick="toggleText()">Read More</button>
+
+    <div class="hidden-text" id="moreText">
+      <p>
+        Through our platform, donors can register, pledge organs and respond to emergency requests. 
+        Hospitals and patients can quickly find verified donors by blood group and location, 
+        manage requests and track donations in real time.
+      </p>
+      <p>
+        With features like <span class="highlight">Live Donor Map</span>, <span class="highlight">Leaderboard</span>, 
+        <span class="highlight">Feedback & Ratings</span> and <span class="highlight">Fake Donor Prevention</span>, 
+        we aim to build a reliable bridge between people who want to help and those who need it most.
+      </p>
+    </div>
+
+    <!-- Features with Icons -->
+    <div class="features">
+      <div class="feature-box">
+        <i class="fa-solid fa-droplet"></i>
+        <h3>Blood Donation</h3>
+        <p>Connect with verified donors by group & location instantly.</p>
+      </div>
+      <div class="feature-box">
+        <i class="fa-solid fa-heart-pulse"></i>
+        <h3>Organ Pledging</h3>
+        <p>Pledge organs securely and help patients in need of transplants.</p>
+      </div>
+      <div class="feature-box">
+        <i class="fa-solid fa-hospital"></i>
+        <h3>Hospital Support</h3>
+        <p>Hospitals can manage requests and track donations in real-time.</p>
+      </div>
+      <div class="feature-box">
+        <i class="fa-solid fa-map-location-dot"></i>
+        <h3>Live Donor Map</h3>
+        <p>Find donors near you with real-time map integration.</p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function toggleText() {
+      const moreText = document.getElementById("moreText");
+      const btn = document.querySelector(".read-more");
+      if (moreText.style.display === "block") {
+        moreText.style.display = "none";
+        btn.textContent = "Read More";
+      } else {
+        moreText.style.display = "block";
+        btn.textContent = "Show Less";
+      }
+    }
+  </script>
+
+</body>
+</html>
